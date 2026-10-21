@@ -73,6 +73,8 @@ import pipelines.missing_markers
 importlib.reload(pipelines.missing_markers) # Reload to clear cache.
 import pipelines.auto_label
 importlib.reload(pipelines.auto_label) # Reload to clear cache.
+import pipelines.auto_label_selected_overlaps
+importlib.reload(pipelines.auto_label_selected_overlaps)
 
 MENU_NAME = "MoreLab"
 
@@ -95,6 +97,7 @@ def _setup_commands():
         ("Auto label labelled", pipelines.auto_label.gui_auto_label_labelled),
         ("Auto label unlabelled", pipelines.auto_label.gui_auto_label_unlabelled),
         ("Auto label selected trajectories", pipelines.auto_label.gui_auto_label_selected_trajectories),
+        ("Auto label selected trajectories replace overlaps", pipelines.auto_label_selected_overlaps.gui_auto_label_selected_trajectories_replace_overlaps),
         ("Generate SAL reference distribution", pipelines.auto_label.gui_generate_sal_ref),
         ("SAL", pipelines.auto_label.gui_sal),
     ]
@@ -126,6 +129,7 @@ def _setup_menu():
     add_menu_item(lmid, "Auto label labelled", "Auto label labelled")
     add_menu_item(lmid, "Auto label unlabelled", "Auto label unlabelled")
     add_menu_item(lmid, "Auto label selected trajectories (only if no overlap)", "Auto label selected trajectories")
+    add_menu_item(lmid, "Auto label selected trajectories (replace overlaps)", "Auto label selected trajectories replace overlaps")
     qtm.gui.insert_menu_separator(lmid,255)
     add_menu_item(lmid, "Generate SAL reference distribution", "Generate SAL reference distribution")
     add_menu_item(lmid, "Check selected trajectories using skeleton", "SAL")
