@@ -2,11 +2,32 @@ import numpy as np
 import qtm
 
 from .gap_fill_relational import get_marker_prefix
-from .missing_marker_detection import get_static_positions, remove_prefix
+from .missing_marker_detection import remove_prefix
 
 
 def get_skeleton_id(prefix):
-    return qtm.data.object.skeleton.find_skeleton(prefix.rstrip("_"))
+    # Trajectory prefixes and skeleton names are independent in QTM.
+    skeletons = qtm.data.object.skeleton
+    skeleton_id = skeletons.find_skeleton(prefix.rstrip("_"))
+    if skeleton_id is not None:
+        return skeleton_id
+
+    skeleton_ids = skeletons.get_skeleton_ids()
+    if len(skeleton_ids) == 1:
+        skeleton_id = skeleton_ids[0]
+        print(
+            f"No skeleton named {prefix.rstrip('_')!r}; using the only available "
+            f"skeleton: {skeletons.get_skeleton_name(skeleton_id)!r}")
+        return skeleton_id
+
+    names = [skeletons.get_skeleton_name(item) for item in skeleton_ids]
+    if names:
+        print(
+            f"Cannot select skeleton for marker prefix {prefix!r}: "
+            f"no matching skeleton name and multiple skeletons available: {names}")
+    else:
+        print("No skeleton objects available in the current trial.")
+    return None
 
 
 def get_segment_id_by_name(skeleton_id, segment_name):
@@ -57,50 +78,54 @@ def transform_point(transform, point):
     return np.matmul(transform, point)[:3]
 
 
-# Store the static marker position relative to its solved skeleton segment.
+# Read calibrated marker positions directly from the project skeleton definition.
+# Settings identifiers must not be used to access measurement data series.
 def get_skeleton_reconstruction_options(dynamic_prefix, candidates, marker_options):
     static_prefix = get_marker_prefix()
-    skeleton_id = get_skeleton_id(static_prefix)
     fallback_labels = [
         label for label in candidates
         if remove_prefix(label, dynamic_prefix) not in marker_options
     ]
-    if skeleton_id is None:
-        if fallback_labels:
-            qtm.gui.dialog.show_message_box(
-                "Skeleton not found",
-                "Skeleton-based reconstruction is needed, but the static trial "
-                "does not have a solved skeleton.",
-                ["OK"],
-            )
-            print("Static skeleton options unavailable; no solved skeleton found.")
+    if not fallback_labels:
         return {}
 
-    positions = get_static_positions(static_prefix)
-    marker_segments = get_marker_segment_map(static_prefix)
-    rng = qtm.gui.timeline.get_measured_range()
-    frame = (rng["start"] + rng["end"]) // 2
+    skeletons = qtm.settings.processing.skeleton
+    skeleton_name = static_prefix.rstrip("_")
+    skeleton_id = skeletons.find_skeleton("project", skeleton_name)
+    if skeleton_id is None:
+        names = [
+            skeletons.get_skeleton_name("project", item)
+            for item in skeletons.get_skeleton_ids("project")
+        ]
+        qtm.gui.dialog.show_message_box(
+            "Skeleton unavailable",
+            f"No calibrated project skeleton named {skeleton_name!r} was found. "
+            "See the terminal for available skeleton names.",
+            ["OK"],
+        )
+        print(f"Static skeleton {skeleton_name!r} not found in project; available: {names}")
+        return {}
+
+    print(f"Using calibrated project skeleton: {skeleton_name}")
+    calibrated_markers = {}
+    for segment_id in skeletons.get_segment_ids("project", skeleton_id):
+        segment_name = skeletons.get_segment_name("project", segment_id)
+        for marker in skeletons.get_segment_markers("project", segment_id) or []:
+            if marker.get("name") and marker.get("position") is not None:
+                calibrated_markers.setdefault(marker["name"], {
+                    "segment": segment_name,
+                    "local_position": [float(value) for value in marker["position"]],
+                })
+
     options = {}
-
-    for label in candidates:
+    for label in fallback_labels:
         target = remove_prefix(label, dynamic_prefix)
-        if target in marker_options or target not in positions:
-            continue
-
-        segment_names = get_marker_segments(marker_segments, static_prefix, target)
-        if not segment_names:
-            continue
-
-        segment_id = get_segment_id_by_name(skeleton_id, segment_names[0])
-        transform = get_segment_global_transform(segment_id, frame)
-        if transform is None:
-            continue
-
-        local_position = transform_point(np.linalg.inv(transform), positions[target])
-        options[target] = {
-            "segment": segment_names[0],
-            "local_position": [float(value) for value in local_position],
-        }
+        option = (calibrated_markers.get(target)
+                  or calibrated_markers.get(f"{static_prefix}{target}"))
+        if option is not None:
+            options[target] = option
+        else:
+            print(f"{label}: marker absent from calibrated project skeleton {skeleton_name!r}")
     return options
 
 
@@ -144,12 +169,13 @@ def confirm_skeleton_reconstructions(dynamic_prefix, candidates, marker_options,
 
     if get_skeleton_id(dynamic_prefix) is None:
         qtm.gui.dialog.show_message_box(
-            "Skeleton not found",
+            "Skeleton unavailable",
             "Skeleton-based reconstruction is needed, but this dynamic trial "
-            "does not have a solved skeleton.",
+            "has no skeleton that can be selected unambiguously. "
+            "See the terminal for available skeleton names.",
             ["OK"],
         )
-        print("Skeleton-based reconstruction skipped; no solved skeleton found.")
+        print("Skeleton-based reconstruction skipped; skeleton could not be selected.")
         return False
 
     choice = qtm.gui.dialog.show_message_box(
@@ -173,7 +199,7 @@ def apply_skeleton_based_reconstructions(
     reconstructed = 0
 
     if skeleton_id is None:
-        print("Skeleton-based reconstruction skipped; no solved skeleton found.")
+        print("Skeleton-based reconstruction skipped; skeleton could not be selected.")
         return reconstructed
 
     for label in candidates:

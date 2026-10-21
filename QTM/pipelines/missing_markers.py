@@ -2,6 +2,7 @@ import os
 
 import qtm
 
+from .missing_marker_reconstruction import get_available_dynamic_markers
 from .missing_marker_helpers import (
     apply_marker_based_reconstructions,
     apply_skeleton_based_reconstructions,
@@ -36,6 +37,9 @@ def create_missing_marker_from_static_trial():
     if not save_or_continue():
         return
 
+    # Capture reference availability before switching to the static trial.
+    available_markers = get_available_dynamic_markers(prefix)
+
     choice = qtm.gui.dialog.show_message_box(
         "Select static trial",
         f"{format_marker_summary(missing, almost_missing)}\n\n"
@@ -54,7 +58,8 @@ def create_missing_marker_from_static_trial():
         qtm.file.close()
     qtm.file.open(static_file)
     print(f"Static trial: {static_file}")
-    marker_options = get_marker_reconstruction_options(prefix, candidates)
+    marker_options = get_marker_reconstruction_options(
+        prefix, candidates, available_markers)
     skeleton_options = get_skeleton_reconstruction_options(
         prefix, candidates, marker_options)
 
