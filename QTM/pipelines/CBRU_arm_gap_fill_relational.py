@@ -43,90 +43,89 @@ base_gap_fill_rules = {
     "RUAPP": [
         ["RUAPA", "RUADP"],
         ["RUAPA", "RUADA"],
-        ["RUADP", "RELBL"],
+        ["RUADP", "RUADA"],
     ],
 
     # Right Upper Arm - Distal Posterior
     "RUADP": [
-        ["RUAPP", "RELBM"],
-        ["RUAPP", "RELBL"],
-        ["RUADA", "RELBM"],
+        ["RUAPP", "RUADA"],
+        ["RUAPP", "RUAPA"],
+        ["RUADA", "RELBL"],
     ],
 
     # Right Upper Arm - Distal Anterior
     "RUADA": [
-        ["RUAPA", "RELBL"],
-        ["RUAPA", "RELBM"],
+        ["RUAPA", "RUADP"],
+        ["RUAPA", "RUAPP"],
         ["RUADP", "RELBL"],
     ],
 
     # Right Elbow - Lateral
     "RELBL": [
-        ["RUADP", "RFAPP"],
-        ["RUADA", "RFAPA"],
-        ["RELBM", "RFAPP"],
+        ["RUADP", "RELBM"],
+        ["RELBM", "RUADA"],
+        ["RUADA", "RUADP"],
     ],
 
     # Right Elbow - Medial
     "RELBM": [
-        ["RUADP", "RFADP"],
-        ["RUADA", "RFADA"],
-        ["RELBL", "RFADP"],
+        ["RUADP", "RELBL"],
+        ["RELBL", "RUADA"],
+        ["RUADA", "RUADP"],
     ],
 
     # Right Forearm - Proximal Posterior
     "RFAPP": [
-        ["RELBL", "RFADP"],
-        ["RELBL", "RFADA"],
-        ["RELBM", "RFADP"],
+        ["RFADA", "RFADP"],
+        ["RFAPA", "RFADA"],
+        ["RRAD", "RFADP"],
     ],
 
     # Right Forearm - Proximal Anterior
     "RFAPA": [
-        ["RELBL", "RFADA"],
-        ["RELBM", "RFAPP"],
-        ["RELBM", "RFADA"],
+        ["RFAPP", "RFADA"],
+        ["RFADA", "RFAPP"],
+        ["RRAD", "RFADP"],
     ],
 
     # Right Forearm - Distal Posterior
     "RFADP": [
-        ["RFAPP", "RRAD"],
-        ["RFAPP", "RULN"],
-        ["RFAPA", "RRAD"],
-        ["RELBM", "RRAD"],
+        ["RFAPP", "RFAPA"],
+        ["RFAPP", "RFADA"],
+        ["RFAPA", "RFAPP"],
+        ["RRAD", "RFAPA"],
     ],
 
     # Right Forearm - Distal Anterior
     "RFADA": [
-        ["RFAPA", "RRAD"],
-        ["RFAPA", "RULN"],
-        ["RFAPP", "RRAD"],
-        ["RELBL", "RRAD"],
+        ["RFAPP", "RFAPA"],
+        ["RFAPP", "RFADP"],
+        ["RFAPA", "RFAPP"],
+        ["RRAD", "RFAPA"],
     ],
 
     # Right Radius
     "RRAD": [
-        ["RFADP", "RFADA"],
-        ["RFAPP", "RFADA"],
         ["RFADP", "RULN"],
         ["RFADA", "RULN"],
+        ["RFADP", "RFADA"],
+        ["RFAPP", "RFADA"],
     ],
 
     # Right Ulna
     "RULN": [
-        ["RFADP", "RFADA"],
-        ["RFAPP", "RFADA"],
         ["RFADP", "RRAD"],
         ["RFADA", "RRAD"],
+        ["RFADP", "RFADA"],
+        ["RFAPP", "RFADA"],
     ],
 
     # Right Hand
     "RHAND": [
+        ["RRAD", "RULN"],
         ["RFADP", "RFADA"],
         ["RFAPP", "RFAPA"],
-        ["RRAD", "RULN"],
     ],
-
 
     # Left Upper Arm - Proximal Anterior
     "LUAPA": [
@@ -139,88 +138,88 @@ base_gap_fill_rules = {
     "LUAPP": [
         ["LUAPA", "LUADP"],
         ["LUAPA", "LUADA"],
-        ["LUADP", "LELBL"],
+        ["LUADP", "LUADA"],
     ],
 
     # Left Upper Arm - Distal Posterior
     "LUADP": [
-        ["LUAPP", "LELBM"],
-        ["LUAPP", "LELBL"],
-        ["LUADA", "LELBM"],
+        ["LUAPP", "LUADA"],
+        ["LUAPP", "LUAPA"],
+        ["LUADA", "LELBL"],
     ],
 
     # Left Upper Arm - Distal Anterior
     "LUADA": [
-        ["LUAPA", "LELBL"],
-        ["LUAPA", "LELBM"],
+        ["LUAPA", "LUADP"],
+        ["LUAPA", "LUAPP"],
         ["LUADP", "LELBL"],
     ],
 
     # Left Elbow - Lateral
     "LELBL": [
-        ["LUADP", "LFAPP"],
-        ["LUADA", "LFAPA"],
-        ["LELBM", "LFAPP"],
+        ["LUADP", "LELBM"],
+        ["LELBM", "LUADA"],
+        ["LUADA", "LUADP"],
     ],
 
     # Left Elbow - Medial
     "LELBM": [
-        ["LUADP", "LFADP"],
-        ["LUADA", "LFADA"],
-        ["LELBL", "LFADP"],
+        ["LUADP", "LELBL"],
+        ["LELBL", "LUADA"],
+        ["LUADA", "LUADP"],
     ],
 
     # Left Forearm - Proximal Posterior
     "LFAPP": [
-        ["LELBL", "LFADP"],
-        ["LELBL", "LFADA"],
-        ["LELBM", "LFADP"],
+        ["LFADA", "LFADP"],
+        ["LFAPA", "LFADA"],
+        ["LRAD", "LFADP"],
     ],
 
     # Left Forearm - Proximal Anterior
     "LFAPA": [
-        ["LELBL", "LFADA"],
-        ["LELBM", "LFAPP"],
-        ["LELBM", "LFADA"],
+        ["LFAPP", "LFADA"],
+        ["LFADA", "LFAPP"],
+        ["LRAD", "LFADP"],
     ],
 
     # Left Forearm - Distal Posterior
     "LFADP": [
-        ["LFAPP", "LRAD"],
-        ["LFAPP", "LULN"],
-        ["LFAPA", "LRAD"],
-        ["LELBM", "LRAD"],
+        ["LFAPP", "LFAPA"],
+        ["LFAPP", "LFADA"],
+        ["LFAPA", "LFAPP"],
+        ["LRAD", "LFAPA"],
     ],
 
     # Left Forearm - Distal Anterior
     "LFADA": [
-        ["LFAPA", "LRAD"],
-        ["LFAPA", "LULN"],
-        ["LFAPP", "LRAD"],
-        ["LELBL", "LRAD"],
+        ["LFAPP", "LFAPA"],
+        ["LFAPP", "LFADP"],
+        ["LFAPA", "LFAPP"],
+        ["LRAD", "LFAPA"],
     ],
 
     # Left Radius
     "LRAD": [
-        ["LFADP", "LFADA"],
-        ["LFAPP", "LFADA"],
         ["LFADP", "LULN"],
         ["LFADA", "LULN"],
+        ["LFADP", "LFADA"],
+        ["LFAPP", "LFADA"],
     ],
 
     # Left Ulna
     "LULN": [
-        ["LFADP", "LFADA"],
-        ["LFAPP", "LFADA"],
         ["LFADP", "LRAD"],
         ["LFADA", "LRAD"],
+        ["LFADP", "LFADA"],
+        ["LFAPP", "LFADA"],
     ],
 
     # Left Hand
     "LHAND": [
+        ["LRAD", "LULN"],
         ["LFADP", "LFADA"],
         ["LFAPP", "LFAPA"],
-        ["LRAD", "LULN"],
     ],
 }
 

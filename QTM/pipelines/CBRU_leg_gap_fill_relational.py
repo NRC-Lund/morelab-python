@@ -43,24 +43,29 @@ base_gap_fill_rules = {
 
 
     "RTHPP": [
+        ["RTHPA", "RTHDP"],
+        ["RTHPA", "RTHDA"],
+        ["RTHDP", "RTHDA"],
         ["RGT", "RTHPA"],
         ["RGT", "RTHDP"],
-        ["RTHPA", "RTHDP"],
         ["RGT", "RTHDA"],
     ],
 
 
     "RTHPA": [
+        ["RTHPP", "RTHDP"],
+        ["RTHPP", "RTHDA"],
+        ["RTHDP", "RTHDA"],
         ["RGT", "RTHPP"],
         ["RGT", "RTHDA"],
         ["RGT", "RTHDP"],
-        ["RTHPP", "RTHDA"],
     ],
 
 
     "RTHDP": [
-        ["RTHPP", "RKNL"],
-        ["RTHPP", "RKNM"],
+        ["RTHPP", "RTHPA"],
+        ["RTHPP", "RTHDA"],
+        ["RTHPA", "RTHDA"],
         ["RTHDA", "RKNL"],
         ["RTHDA", "RKNM"],
         ["RTHPA", "RKNL"],
@@ -69,6 +74,9 @@ base_gap_fill_rules = {
 
 
     "RTHDA": [
+        ["RTHPP", "RTHPA"],
+        ["RTHPP", "RTHDP"],
+        ["RTHPA", "RTHDP"],
         ["RTHPA", "RKNL"],
         ["RTHPA", "RKNM"],
         ["RTHDP", "RKNL"],
@@ -81,58 +89,51 @@ base_gap_fill_rules = {
     "RKNL": [
         ["RKNM", "RTHDP"],
         ["RKNM", "RTHDA"],
-        ["RTHDP", "RSHPP"],
-        ["RTHDA", "RSHPA"],
-        ["RTHDP", "RSHPA"],
-        ["RTHDA", "RSHPP"],
+        ["RTHDP", "RTHDA"],
+        ["RTHPP", "RTHPA"],
     ],
 
 
     "RKNM": [
         ["RKNL", "RTHDP"],
         ["RKNL", "RTHDA"],
-        ["RTHDP", "RSHPP"],
-        ["RTHDA", "RSHPA"],
-        ["RTHDP", "RSHPA"],
-        ["RTHDA", "RSHPP"],
+        ["RTHDP", "RTHDA"],
+        ["RTHPP", "RTHPA"],
     ],
 
 
     "RSHPP": [
-        ["RKNL", "RSHPA"],
-        ["RKNM", "RSHPA"],
-        ["RKNL", "RSHDP"],
-        ["RKNM", "RSHDP"],
-        ["RKNL", "RSHDA"],
+        ["RSHDP", "RSHPA"],
+        ["RSHDA", "RSHDP"],
+        ["RANM", "RSHDP"],
+        ["RANL", "RSHDA"],
     ],
 
 
     "RSHPA": [
-        ["RKNL", "RSHPP"],
-        ["RKNM", "RSHPP"],
-        ["RKNL", "RSHDA"],
-        ["RKNM", "RSHDA"],
-        ["RKNL", "RSHDP"],
+        ["RSHDA", "RSHPP"],
+        ["RSHDA", "RSHPP"],
+        ["RSHDP", "RSHDA"],
+        ["RANM", "RSHDA"],
+        ["RANL", "RANM"],
     ],
 
 
     "RSHDP": [
-        ["RSHPP", "RANL"],
-        ["RSHPP", "RANM"],
-        ["RSHPA", "RANL"],
+        ["RSHPP", "RSHPA"],
+        ["RSHPP", "RSHDA"],
+        ["RSHPA", "RSHDA"],
         ["RSHPA", "RANM"],
-        ["RKNL", "RANL"],
-        ["RKNM", "RANM"],
+        ["RANL", "RANM"],
     ],
 
 
     "RSHDA": [
-        ["RSHPA", "RANL"],
+        ["RSHPP", "RSHPA"],
+        ["RSHPP", "RSHDP"],
+        ["RSHPA", "RSHDP"],
         ["RSHPA", "RANM"],
-        ["RSHPP", "RANL"],
-        ["RSHPP", "RANM"],
-        ["RKNL", "RANL"],
-        ["RKNM", "RANM"],
+        ["RANL", "RANM"],
     ],
 
 
@@ -153,7 +154,6 @@ base_gap_fill_rules = {
         ["RSHPA", "RSHDP"],
     ],
 
-
     "LGT": [
         ["LTHPP", "LTHPA"],
         ["LTHPP", "LTHDP"],
@@ -161,34 +161,38 @@ base_gap_fill_rules = {
         ["LTHDP", "LTHDA"],
     ],
 
-
     "LTHPP": [
+        ["LTHPA", "LTHDP"],
+        ["LTHPA", "LTHDA"],
+        ["LTHDP", "LTHDA"],
         ["LGT", "LTHPA"],
         ["LGT", "LTHDP"],
-        ["LTHPA", "LTHDP"],
         ["LGT", "LTHDA"],
     ],
 
-
     "LTHPA": [
+        ["LTHPP", "LTHDP"],
+        ["LTHPP", "LTHDA"],
+        ["LTHDP", "LTHDA"],
         ["LGT", "LTHPP"],
         ["LGT", "LTHDA"],
         ["LGT", "LTHDP"],
-        ["LTHPP", "LTHDA"],
     ],
 
-
     "LTHDP": [
-        ["LTHPP", "LKNL"],
-        ["LTHPP", "LKNM"],
+        ["LTHPP", "LTHPA"],
+        ["LTHPP", "LTHDA"],
+        ["LTHPA", "LTHDA"],
         ["LTHDA", "LKNL"],
         ["LTHDA", "LKNM"],
         ["LTHPA", "LKNL"],
         ["LTHPA", "LKNM"],
     ],
 
-
     "LTHDA": [
+        ["LTHPP", "LTHPA"],
+        ["LTHPP", "LTHDP"],
+        ["LTHPA", "LTHDP"],
         ["LTHPA", "LKNL"],
         ["LTHPA", "LKNM"],
         ["LTHDP", "LKNL"],
@@ -197,64 +201,50 @@ base_gap_fill_rules = {
         ["LTHPP", "LKNM"],
     ],
 
-
     "LKNL": [
         ["LKNM", "LTHDP"],
         ["LKNM", "LTHDA"],
-        ["LTHDP", "LSHPP"],
-        ["LTHDA", "LSHPA"],
-        ["LTHDP", "LSHPA"],
-        ["LTHDA", "LSHPP"],
+        ["LTHDP", "LTHDA"],
+        ["LTHPP", "LTHPA"],
     ],
-
 
     "LKNM": [
         ["LKNL", "LTHDP"],
         ["LKNL", "LTHDA"],
-        ["LTHDP", "LSHPP"],
-        ["LTHDA", "LSHPA"],
-        ["LTHDP", "LSHPA"],
-        ["LTHDA", "LSHPP"],
+        ["LTHDP", "LTHDA"],
+        ["LTHPP", "LTHPA"],
     ],
-
 
     "LSHPP": [
-        ["LKNL", "LSHPA"],
-        ["LKNM", "LSHPA"],
-        ["LKNL", "LSHDP"],
-        ["LKNM", "LSHDP"],
-        ["LKNL", "LSHDA"],
+        ["LSHDP", "LSHPA"],
+        ["LSHDA", "LSHDP"],
+        ["LANM", "LSHDP"],
+        ["LANL", "LSHDA"],
     ],
-
 
     "LSHPA": [
-        ["LKNL", "LSHPP"],
-        ["LKNM", "LSHPP"],
-        ["LKNL", "LSHDA"],
-        ["LKNM", "LSHDA"],
-        ["LKNL", "LSHDP"],
+        ["LSHDA", "LSHPP"],
+        ["LSHDA", "LSHPP"],
+        ["LSHDP", "LSHDA"],
+        ["LANM", "LSHDA"],
+        ["LANL", "LANM"],
     ],
-
 
     "LSHDP": [
-        ["LSHPP", "LANL"],
-        ["LSHPP", "LANM"],
-        ["LSHPA", "LANL"],
+        ["LSHPP", "LSHPA"],
+        ["LSHPP", "LSHDA"],
+        ["LSHPA", "LSHDA"],
         ["LSHPA", "LANM"],
-        ["LKNL", "LANL"],
-        ["LKNM", "LANM"],
+        ["LANL", "LANM"],
     ],
-
 
     "LSHDA": [
-        ["LSHPA", "LANL"],
+        ["LSHPP", "LSHPA"],
+        ["LSHPP", "LSHDP"],
+        ["LSHPA", "LSHDP"],
         ["LSHPA", "LANM"],
-        ["LSHPP", "LANL"],
-        ["LSHPP", "LANM"],
-        ["LKNL", "LANL"],
-        ["LKNM", "LANM"],
+        ["LANL", "LANM"],
     ],
-
 
     "LANL": [
         ["LANM", "LSHDP"],
@@ -263,7 +253,6 @@ base_gap_fill_rules = {
         ["LSHPP", "LSHDA"],
         ["LSHPA", "LSHDP"],
     ],
-
 
     "LANM": [
         ["LANL", "LSHDP"],

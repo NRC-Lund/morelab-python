@@ -2,7 +2,7 @@ from .gap_fill_relational import gap_fill_relational
 
 
 # -------------------- Marker Definitions -------------------- #
-# Define pelvic markers and rename them based on prefix in QTM
+# Define foot markers and rename them based on prefix in QTM
 base_marker_names = [
     "RANL",
     "RANM",
@@ -22,26 +22,25 @@ base_gap_fill_rules = {
     # Right Ankle Lateral
     "RANL": [
         ["RANM", "RHEE"],
-        ["RANM", "RM5"],
-        ["RHEE", "RM5"],
-        ["RANM", "RM1"],
+        ["RANM", "RSHDP"],
+        ["RHEE", "RSHDA"],
+        ["RSHDP", "RSHDA"],
     ],
 
     # Right Ankle Medial
     "RANM": [
         ["RANL", "RHEE"],
-        ["RANL", "RM1"],
-        ["RHEE", "RM1"],
-        ["RANL", "RM5"],
+        ["RANL", "RSHDP"],
+        ["RHEE", "RSHDA"],
+        ["RSHDP", "RSHDA"],
     ],
 
     # Right Heel
     "RHEE": [
         ["RANL", "RANM"],
-        ["RANL", "RM5"],
-        ["RANM", "RM1"],
-        ["RANL", "RM1"],
-        ["RANM", "RM5"],
+        ["RANL", "RSHDP"],
+        ["RANM", "RSHDA"],
+        ["RSHDP", "RSHDA"],
     ],
 
     # Right 1st Metatarsal
@@ -65,26 +64,25 @@ base_gap_fill_rules = {
     # Left Ankle Lateral
     "LANL": [
         ["LANM", "LHEE"],
-        ["LANM", "LM5"],
-        ["LHEE", "LM5"],
-        ["LANM", "LM1"],
+        ["LANM", "LSHDP"],
+        ["LHEE", "LSHDA"],
+        ["LSHDP", "LSHDA"],
     ],
 
     # Left Ankle Medial
     "LANM": [
         ["LANL", "LHEE"],
-        ["LANL", "LM1"],
-        ["LHEE", "LM1"],
-        ["LANL", "LM5"],
+        ["LANL", "LSHDP"],
+        ["LHEE", "LSHDA"],
+        ["LSHDP", "LSHDA"],
     ],
 
     # Left Heel
     "LHEE": [
         ["LANL", "LANM"],
-        ["LANL", "LM5"],
-        ["LANM", "LM1"],
-        ["LANL", "LM1"],
-        ["LANM", "LM5"],
+        ["LANL", "LSHDP"],
+        ["LANM", "LSHDA"],
+        ["LSHDP", "LSHDA"],
     ],
 
     # Left 1st Metatarsal
