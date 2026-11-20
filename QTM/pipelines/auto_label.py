@@ -35,7 +35,11 @@ def gui_generate_reference_distribution():
 
     # Select file to save to
     fname_qtm = qtm.file.get_path()
+    if not fname_qtm:
+        print("QTM file does not have a filepath, did you trim the file without saving?")
+        return
     fname_npz = os.path.splitext(fname_qtm)[0] + ".npz"
+
     fname_npz = qtm.gui.dialog.show_save_file_dialog("Save reference distribution", 
                                                      ["NumPy files (*.npz)"], 
                                                      os.path.basename(fname_npz), 
