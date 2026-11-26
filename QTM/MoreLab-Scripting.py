@@ -43,6 +43,8 @@ import pipelines.batch_marker_filtering
 importlib.reload(pipelines.batch_marker_filtering) # Reload to clear cache.
 import pipelines.gap_fill_relational
 importlib.reload(pipelines.gap_fill_relational) # Reload shared gap-filling logic.
+import pipelines.coordinate_transform
+importlib.reload(pipelines.coordinate_transform) # Reload to clear cache.
 import pipelines.pelvis_gap_fill_relational
 importlib.reload(pipelines.pelvis_gap_fill_relational) # Reload to clear cache.
 import pipelines.head_gap_fill_relational
@@ -83,6 +85,7 @@ def _setup_commands():
         ("Apply Butterworth Filter to Marker Set", pipelines.marker_filtering.apply_butterworth_filter_to_marker_set),
         ("Apply Butterworth Filter to Selected Trajectories", pipelines.marker_filtering.apply_butterworth_filter_to_selected_trajectories),
         ("Batch Process Marker Filtering", pipelines.batch_marker_filtering.batch_process_marker_filtering),
+        ("Transform recording coordinates", pipelines.coordinate_transform.transform_coordinates),
         ("Fill Gaps in Pelvis (Relational)", pipelines.pelvis_gap_fill_relational.pelvis_gap_fill_relational),
         ("Fill Gaps in Head (Relational)", pipelines.head_gap_fill_relational.head_gap_fill_relational),
         ("Fill Gaps in Torso (Relational)", pipelines.torso_gap_fill_relational.torso_gap_fill_relational),
@@ -116,6 +119,7 @@ def _setup_menu():
     add_menu_item(fmid, "Apply Butterworth Filter to Selected Trajectories", "Apply Butterworth Filter to Selected Trajectories")
     add_menu_item(fmid, "Batch Process Marker Filtering", "Batch Process Marker Filtering")
     add_menu_item(mmid, "Create Missing Marker from Static Trial", "Create Missing Marker from Static Trial")
+    add_menu_item(mid, "Transform recording coordinates", "Transform recording coordinates")
     add_menu_item(gmid, "Head", "Fill Gaps in Head (Relational)")
     add_menu_item(gmid, "Pelvis", "Fill Gaps in Pelvis (Relational)")
     add_menu_item(gmid, "Torso", "Fill Gaps in Torso (Relational)")
