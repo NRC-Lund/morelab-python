@@ -8,18 +8,21 @@ from PyQt5 import QtWidgets
 def _coordinate(prompt):
     """Read one XYZ coordinate from the user (in the recording's current units)."""
     # QtWidgets.QInputDialog.getText and QtWidgets.QMessageBox.warning crashes QTM when used with the first argument None.
-    value, accepted = QtWidgets.QInputDialog.getText(
-        None, "Coordinate transformation", prompt + " (x, y, z):"
-    )
-    if not accepted:
-        return None
+    # value, accepted = QtWidgets.QInputDialog.getText(
+    #     None, "Coordinate transformation", prompt + " (x, y, z):"
+    # )
+    value=qtm.gui.dialog.show_string_input_dialog("Coordinate transformation", prompt + " (x, y, z):")
+    # if not accepted:
+    #     return None
     try:
         point = np.asarray([float(part.strip()) for part in value.split(",")], dtype=float)
     except ValueError:
         point = np.asarray([], dtype=float)
     if point.shape != (3,) or not np.all(np.isfinite(point)):
-        # QtWidgets.QInputDialog.getText and QtWidgets.QMessageBox.warning crashes QTM when used with the first argument None.
-        QtWidgets.QMessageBox.warning(None, "Invalid coordinate", "Enter three finite numbers separated by commas.")
+        
+    # QtWidgets.QInputDialog.getText and QtWidgets.QMessageBox.warning crashes QTM when used with the first argument None.
+        #QtWidgets.QMessageBox.warning(None, "Invalid coordinate", "Enter three finite numbers separated by commas.")
+        print("Invalid coordinate", "Enter three finite numbers separated by commas.")
         return False
     return point
 
@@ -49,12 +52,14 @@ def transform_coordinates(origin=None, x_point=None, y_point=None):
     x_axis = x_point - origin
     y_hint = y_point - origin
     if min(np.linalg.norm(x_axis), np.linalg.norm(y_hint)) == 0:
-        QtWidgets.QMessageBox.warning(None, "Invalid frame", "The origin must differ from both direction points.")
+        #QtWidgets.QMessageBox.warning(None, "Invalid frame", "The origin must differ from both direction points.")
+        print("Invalid frame", "The origin must differ from both direction points.")
         return
     x_axis /= np.linalg.norm(x_axis)
     z_axis = np.cross(x_axis, y_hint)
     if np.linalg.norm(z_axis) < 1e-10:
-        QtWidgets.QMessageBox.warning(None, "Invalid frame", "The three points must not lie on one line.")
+        #QtWidgets.QMessageBox.warning(None, "Invalid frame", "The three points must not lie on one line.")
+        print("Invalid frame", "The three points must not lie on one line.")
         return
     z_axis /= np.linalg.norm(z_axis)
     y_axis = np.cross(z_axis, x_axis)
