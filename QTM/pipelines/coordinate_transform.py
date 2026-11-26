@@ -7,6 +7,7 @@ from PyQt5 import QtWidgets
 
 def _coordinate(prompt):
     """Read one XYZ coordinate from the user (in the recording's current units)."""
+    # QtWidgets.QInputDialog.getText and QtWidgets.QMessageBox.warning crashes QTM when used with the first argument None.
     value, accepted = QtWidgets.QInputDialog.getText(
         None, "Coordinate transformation", prompt + " (x, y, z):"
     )
@@ -17,6 +18,7 @@ def _coordinate(prompt):
     except ValueError:
         point = np.asarray([], dtype=float)
     if point.shape != (3,) or not np.all(np.isfinite(point)):
+        # QtWidgets.QInputDialog.getText and QtWidgets.QMessageBox.warning crashes QTM when used with the first argument None.
         QtWidgets.QMessageBox.warning(None, "Invalid coordinate", "Enter three finite numbers separated by commas.")
         return False
     return point
